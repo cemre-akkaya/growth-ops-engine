@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "growth-ops-engine"
+version = "0.1.0"
+description = "Read-only agentic growth operations engine: code-enforced read-only API guard, file-locked expiring decision log, fail-closed SKU readiness gate, idempotent human-approval state machine, and a rejection-to-eval regression harness."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Cemre Akkaya" }]
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.urls]
+Homepage = "https://github.com/cemre-akkaya/growth-ops-engine"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.4"]
+
+[project.scripts]
+growth-engine = "growth_ops_engine.cli:main"
+rejections-to-cases = "growth_ops_engine.evals.rejections_to_cases:main"
+
+[tool.setuptools.packages.find]
+include = ["growth_ops_engine*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]

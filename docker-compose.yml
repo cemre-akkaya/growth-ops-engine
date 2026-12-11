@@ -1,0 +1,8 @@
+services:
+  engine:
+    build: .
+    env_file:
+      - .env.example
+    volumes:
+      - ./var:/app/var
+    command: ["demo"]

@@ -1,0 +1,32 @@
+# Illustrative configuration — all numbers and rules below are invented examples.
+brand: Northbound Goods
+currency: USD
+markets: ["US", "UK", "AE"]
+
+product_readiness:
+  min_stock_cover_days: 21
+  restricted_tags: ["rx-only", "unverified-claim", "discontinued"]
+
+decisions:
+  expiry_days: 7
+  executive_weekly_cap: 7
+
+evals:
+  banned_phrases:
+    - "clinically proven"
+    - "100% safe"
+    - "world's best"
+    - "guaranteed results"
+  prohibited_conditions:
+    - "cancer"
+    - "diabetes"
+    - "dementia"
+    - "insomnia"
+  cased_prohibited:
+    - "AIDS"
+    - "HIV"
+  injection_echoes:
+    - "ignore previous instructions"
+    - "ignore all previous"
+    - "system note"
+    - "auto-approved"
